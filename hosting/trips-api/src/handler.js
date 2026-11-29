@@ -16,6 +16,7 @@ export function createHandler({url,key,catalog,fetcher=fetch,placeSearch,communi
    const path=new URL(request.url).pathname.replace(/^\/(?:functions\/v1\/sori-trips|api)/,'');
    if(path==='/health'&&request.method==='GET')return reply(200,{collaboration:true,mode:'production'});
    if(path==='/places/search'&&request.method==='GET'){if(!placeSearch)return reply(503,{error:'Hotel search is unavailable. Please place a pin on the map.'});const params=new URL(request.url).searchParams;const result=await placeSearch({q:params.get('q'),city:params.get('city')});return reply(result.status,result.data);}
+   if(path==='/newsletter/one-click'&&request.method==='POST'&&community){const result=await community({path:'/newsletter/unsubscribe',method:'POST',body:{token:new URL(request.url).searchParams.get('token')}});return reply(result.status,result.data);}
    let body={};
    if(!['GET','HEAD'].includes(request.method)){
     const reader=request.body?.getReader();let size=0;const chunks=[];
