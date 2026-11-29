@@ -1,0 +1,5 @@
+# Daily visitor graph
+
+The administrator overview shows 7, 30 or 90 calendar days in Asia/Seoul, with today, yesterday, a daily peak, and an accessible date table. This is a daily unique-browser estimate, including signed-out visitors; it is not a count of distinct people across devices. A browser-local random identifier is sent to the Sori API once per Korean calendar day. Only its day-specific SHA-256 digest is stored in daily aggregate records. Email and raw IP addresses are not included in the visitor records. Requests from privacy opt-out browsers and previews are excluded by the client; blocked scripts and cleared storage affect the estimate.
+
+The API records the actual collection start. Earlier dates are unknown, not fabricated zeros. The existing member activity totals and signup graph remain separate. Daily statistics require the existing server-verified administrator identity. Concurrent writes use conditional object updates, duplicate browser requests are idempotent, and measurement is bounded at 20,000 daily browser entries with an additional hourly peer budget.
