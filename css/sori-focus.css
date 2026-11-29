@@ -351,3 +351,39 @@ body[data-service="read"] #sectionNav {display:none}
   max-height: min(76vh, 640px);
   object-fit: contain;
 }
+
+.native-story img[src*="assets/photos/korea101/exit12"],
+.native-story img[src*="assets/photos/korea101/shoes-restaurant"] {
+  width: 100%;
+  height: auto;
+  max-height: min(76vh, 640px);
+  object-fit: contain;
+}
+
+.story-subscribe-sheet {
+ position:fixed;
+ z-index:1100;
+ left:50%;
+ bottom:calc(78px + env(safe-area-inset-bottom));
+ transform:translateX(-50%);
+ width:min(520px,calc(100vw - 28px));
+ max-height:70vh;
+ overflow:auto;
+ background:#fff;
+ border:1px solid var(--line);
+ border-radius:18px;
+ box-shadow:0 8px 36px #30282428;
+ padding:24px;
+ animation:story-subscribe-rise .2s ease-out;
+}
+.story-subscribe-sheet .native-subscribe { margin:0; padding:0; border:0; }
+.story-subscribe-sheet .native-subscribe h2 { margin:0 28px 8px 0; font-size:1.3rem; }
+.story-subscribe-sheet summary { display:none; }
+.story-subscribe-sheet input[type=email] { width:100%; font-size:16px; }
+.story-subscribe-close { position:absolute; top:8px; right:8px; width:44px; height:44px; border:0; background:transparent; color:var(--muted); font-size:28px; }
+@keyframes story-subscribe-rise { from { opacity:0; transform:translate(-50%,16px); } to { opacity:1; transform:translate(-50%,0); } }
+@media (prefers-reduced-motion:reduce) { .story-subscribe-sheet { animation:none; } }
+
+.story-subscribe-sheet .native-subscribe > p { display:none; }
+.story-subscribe-sheet .small-note { margin:8px 0; font-size:12px; line-height:1.45; }
+.story-subscribe-sheet .native-subscribe form { margin:0; }

@@ -30,4 +30,6 @@ Story reader, local save, public sharing shape, durable anonymous reaction total
 
 ## Active publication schedule
 
-The owner-linked publication task is enabled for Monday, Wednesday and Friday at 09:00 Asia/Seoul, starting 2026-11-20. It updates this frontend repository through the connected GitHub writer. A successful scheduled task must report a verified public story URL; creation of the schedule alone is not evidence that a later run published. This schedule publishes web stories, not email campaigns.
+The owner-linked publication task runs on Sunday and Thursday at 09:00 Asia/Seoul. Sunday is Korea This Week, covering one timely Korean story. Thursday covers Korean culture. Threads introductions run Sunday, Tuesday, Thursday and Saturday at 10:00 Asia/Seoul. Tuesday teaches three verified expressions for one situation. Saturday explains a food-related custom, starting with rainy-day pajeon. It updates this frontend repository through the connected GitHub writer. A successful scheduled task must report a verified public story URL; creation of the schedule alone is not evidence that a later run published. This schedule publishes web stories, not email campaigns.
+
+The article-end signup sheet appears after the reader reaches the conversation section. It submits through the existing signup endpoint with explicit consent copy beside the action. While email delivery is inactive it joins the email waitlist. Local successful signup suppresses subsequent automatic offers. Closing dismisses the offer for that story during the current page session.
