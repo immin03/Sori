@@ -4,9 +4,9 @@
     "title": "Why was Karina dressed for Christmas in November?",
     "category": "Everyday culture",
     "published": "2026-11-29",
-    "photo": "assets/photos/seoul/seongbuk-area.jpg",
-    "photoAlt": "Buses and neighborhood buildings along a Seongbuk-dong street with mountains behind them",
-    "photoContext": "Seongbuk-dong, Seoul, photographed by Anthony Surace. CC BY 2.0: https://creativecommons.org/licenses/by/2.0 . Source: https://commons.wikimedia.org/wiki/File:Seongbuk-dong,_Seoul.jpg . Resized for Sori; display may crop. Seongbuk district context photograph.",
+    "photo": "assets/photos/korea101/karina-stage-portraits.jpg",
+    "photoAlt": "Two close-up photographs of Karina in a Christmas headband on stage",
+    "photoContext": "Karina at aespa’s November 28 fan meeting in Seoul. Stage portraits published by Sports Chosun.",
     "excerpt": "Antlers, a purple microphone and three seconds from an aespa fan meeting. Look closer and even the name on the ticket has something to say.",
     "phrase": "대박이다!",
     "question": "Which detail would your friend notice first?",
@@ -16,6 +16,18 @@
         "alt": "Karina wearing antlers and a red velvet dress, holding a purple microphone",
         "caption": "Karina at the November 28 Seoul fan meeting. Three-second fan-recorded excerpt, with the original on-screen marks retained.",
         "after": 0
+      },
+      {
+        "photo": "assets/photos/korea101/karina-dance-still.jpg",
+        "alt": "Karina dancing beside the microphone stand in her red velvet costume",
+        "caption": "A still from the Seoul fan recording, with the original frame preserved.",
+        "after": 5
+      },
+      {
+        "photo": "assets/photos/korea101/karina-dance.gif",
+        "alt": "Karina making a hand gesture beside the microphone stand",
+        "caption": "A second angle on the choreography at the same fan meeting.",
+        "after": 7
       }
     ],
     "sources": [
@@ -30,6 +42,10 @@
       {
         "label": "Dolphiners Films, The Christmas Song",
         "url": "https://www.youtube.com/watch?v=-CLbaHL0hdc"
+      },
+      {
+        "label": "Sports Chosun, November 29 stage photographs",
+        "url": "https://www.sportschosun.com/entertainment/2026-11-29/202611290100178170016473"
       }
     ],
     "expressions": [
