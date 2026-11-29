@@ -1,6 +1,6 @@
 // The public site sends a Firebase ID token. Google validates it for the Sori project.
 const memberFeatures=['Offline speaking lessons','Personal pronunciation coaching','Practice with a partner','K-drama listening challenges','Weekly progress by email','Offline travel maps','Live transit alerts','Other'];
-export function createMembers({bucket,adminEmail='',fetcher=fetch,clock=Date.now,publicKey,newsletter}) {
+export function createMembers({bucket,adminEmail='',fetcher=fetch,clock=Date.now,publicKey,newsletter,analytics}) {
  const prefix='sori/beta/members/';
  const deny=(status,message)=>{throw Object.assign(Error(message),{status});};
  async function identity(request){
@@ -24,6 +24,7 @@ export function createMembers({bucket,adminEmail='',fetcher=fetch,clock=Date.now
  }
  return async({request,path,method,body})=>{
   const u=await identity(request),isAdmin=!!adminEmail && u.email.toLowerCase()===adminEmail.toLowerCase();
+  if(path==='/admin/analytics/daily'){if(!isAdmin)deny(403,'Administrator access is required.');if(!analytics)deny(503,'Analytics unavailable.');return analytics({path,method,body,request});}
   if(path.startsWith('/admin/newsletter/')){if(!isAdmin)deny(403,'Administrator access is required.');if(!newsletter)deny(503,'Newsletter service unavailable.');return newsletter({path,method,body,adminEmail:u.email});}
   if(path==='/admin/members' && method==='GET'){
    if(!isAdmin)deny(403,'Administrator access is required.');
