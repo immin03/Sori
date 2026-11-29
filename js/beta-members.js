@@ -11,6 +11,18 @@ async function api(path,body,user=current){
 function show(){if(!dialog.open)dialog.showModal();}
 function hide(){screen++;dialog.close();}
 function later(){try{sessionStorage.setItem('sori:asked:'+current?.uid,'1');}catch{}hide();}
+function surveyVisit(uid) {
+ try {
+  const key='sori:survey-visits:'+uid,now=Date.now();
+  const stored=JSON.parse(localStorage.getItem(key)||'null');
+  const state=stored&&Number.isSafeInteger(stored.count)&&stored.count>0&&Number.isFinite(stored.lastSeen)
+   ? stored : {count:0,lastSeen:0,prompted:0};
+  if(!state.lastSeen||now-state.lastSeen>=30*60000)state.count++;
+  state.lastSeen=now;
+  localStorage.setItem(key,JSON.stringify(state));
+  return {key,state};
+ } catch {return null;}
+}
 let dictation=null;
 function stopDictation(){if(dictation){dictation.abort();dictation=null;}}
 function offerDictation(form){
@@ -119,13 +131,14 @@ function sync(){
  const task=api('/member/visit',{},own).then(r=>{
   if(own!==current)return;
   updated=Date.now();profile=r;updateAdminMenu();
-  let asked=false;try{asked=sessionStorage.getItem('sori:asked:'+own.uid);}catch{}
+  const visit=surveyVisit(own.uid);
+  const due=visit&&visit.state.count%3===0&&visit.state.prompted!==visit.state.count;
   if(location.hash==='#admin'){
    if(canOpenAdmin()){if(!dialog.open)admin();}
    else {if(dialog.open)hide();history.replaceState(null,'','#home');}
    return;
   }
-  if(!r.answered&&!asked&&!dialog.open&&!document.body.classList.contains('focus-exercise')){survey();try{sessionStorage.setItem('sori:asked:'+own.uid,'1');}catch{}}
+  if(!r.answered&&due&&!dialog.open&&!document.body.classList.contains('focus-exercise')){survey();try{visit.state.prompted=visit.state.count;localStorage.setItem(visit.key,JSON.stringify(visit.state));}catch{}}
  }).catch(()=>{
   if(own!==current)return;
   profile=null;updateAdminMenu();if(location.hash==='#admin' && dialog.open)hide();
